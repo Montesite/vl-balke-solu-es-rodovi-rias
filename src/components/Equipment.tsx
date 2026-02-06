@@ -2,7 +2,6 @@ import cacambaBasculante from "@/assets/cacamba-basculante.jpg";
 import cacambaSemiReboque from "@/assets/cacamba-semi-reboque.jpg";
 import pranchaCarregaTudo from "@/assets/prancha-carrega-tudo.jpg";
 import bgEquipment from "@/assets/bg-equipment.jpg";
-import { useParallax } from "@/hooks/use-parallax";
 
 const equipment = [
   {
@@ -26,18 +25,9 @@ const equipment = [
 ];
 
 const Equipment = () => {
-  const { ref, offset } = useParallax(0.25);
-
   return (
-    <section id="equipamentos" ref={ref} className="relative py-20 lg:py-28 overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={bgEquipment}
-          alt=""
-          className="w-full h-[120%] object-cover will-change-transform"
-          style={{ transform: `translateY(${offset}px)` }}
-          aria-hidden="true"
-        />
+    <section id="equipamentos" className="relative py-20 lg:py-28">
+      <div className="absolute inset-0 bg-cover bg-center bg-fixed" style={{ backgroundImage: `url(${bgEquipment})` }}>
         <div className="absolute inset-0 bg-background/90" />
       </div>
 

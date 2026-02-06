@@ -2,7 +2,6 @@ import serviceWelding from "@/assets/service-welding.jpg";
 import serviceMaintenance from "@/assets/service-maintenance.jpg";
 import serviceRecovery from "@/assets/service-recovery.jpg";
 import bgServices from "@/assets/bg-services.jpg";
-import { useParallax } from "@/hooks/use-parallax";
 
 const services = [
   {
@@ -26,18 +25,9 @@ const services = [
 ];
 
 const Services = () => {
-  const { ref, offset } = useParallax(0.3);
-
   return (
-    <section id="servicos" ref={ref} className="relative py-20 lg:py-28 overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={bgServices}
-          alt=""
-          className="w-full h-[120%] object-cover will-change-transform"
-          style={{ transform: `translateY(${offset}px)` }}
-          aria-hidden="true"
-        />
+    <section id="servicos" className="relative py-20 lg:py-28">
+      <div className="absolute inset-0 bg-cover bg-center bg-fixed" style={{ backgroundImage: `url(${bgServices})` }}>
         <div className="absolute inset-0 bg-steel-dark/85" />
       </div>
 

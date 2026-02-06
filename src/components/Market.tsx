@@ -1,6 +1,5 @@
 import { Truck, Factory, Wheat, Package } from "lucide-react";
 import bgMarket from "@/assets/bg-market.jpg";
-import { useParallax } from "@/hooks/use-parallax";
 
 const segments = [
   { icon: Truck, label: "Transportadoras e frotistas" },
@@ -10,18 +9,9 @@ const segments = [
 ];
 
 const Market = () => {
-  const { ref, offset } = useParallax(0.3);
-
   return (
-    <section ref={ref} className="relative py-20 lg:py-28 overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={bgMarket}
-          alt=""
-          className="w-full h-[120%] object-cover will-change-transform"
-          style={{ transform: `translateY(${offset}px)` }}
-          aria-hidden="true"
-        />
+    <section className="relative py-20 lg:py-28">
+      <div className="absolute inset-0 bg-cover bg-center bg-fixed" style={{ backgroundImage: `url(${bgMarket})` }}>
         <div className="absolute inset-0 bg-background/88" />
       </div>
 
