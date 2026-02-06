@@ -1,9 +1,16 @@
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import bgContact from "@/assets/bg-contact.jpg";
 
 const Contact = () => {
   return (
-    <section id="contato" className="py-20 lg:py-28 gradient-steel">
-      <div className="container mx-auto px-4">
+    <section id="contato" className="relative py-20 lg:py-28 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img src={bgContact} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+        <div className="absolute inset-0 bg-steel-dark/90" />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
         <div className="text-center mb-16">
           <span className="text-gold-light font-heading font-semibold text-sm tracking-widest uppercase">
             Fale conosco
@@ -17,26 +24,26 @@ const Contact = () => {
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          <div className="text-center p-6 bg-primary-foreground/5 rounded-xl border border-primary-foreground/10">
+          <div className="text-center p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10">
             <Phone className="w-8 h-8 text-accent mx-auto mb-3" />
             <h3 className="text-primary-foreground font-heading font-semibold mb-1 text-sm">Telefone</h3>
             <a href="tel:+5564999758324" className="text-primary-foreground/70 text-sm hover:text-accent transition-colors">
               (64) 99975-8324
             </a>
           </div>
-          <div className="text-center p-6 bg-primary-foreground/5 rounded-xl border border-primary-foreground/10">
+          <div className="text-center p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10">
             <Mail className="w-8 h-8 text-accent mx-auto mb-3" />
             <h3 className="text-primary-foreground font-heading font-semibold mb-1 text-sm">E-mail</h3>
             <a href="mailto:valdir.lima@vlbalke.com.br" className="text-primary-foreground/70 text-sm hover:text-accent transition-colors break-all">
               valdir.lima@vlbalke.com.br
             </a>
           </div>
-          <div className="text-center p-6 bg-primary-foreground/5 rounded-xl border border-primary-foreground/10">
+          <div className="text-center p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10">
             <MapPin className="w-8 h-8 text-accent mx-auto mb-3" />
             <h3 className="text-primary-foreground font-heading font-semibold mb-1 text-sm">Endereço</h3>
             <p className="text-primary-foreground/70 text-sm">RUA 4, Qd 09, Lt 03<br />Setor Industrial II</p>
           </div>
-          <div className="text-center p-6 bg-primary-foreground/5 rounded-xl border border-primary-foreground/10">
+          <div className="text-center p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10">
             <Clock className="w-8 h-8 text-accent mx-auto mb-3" />
             <h3 className="text-primary-foreground font-heading font-semibold mb-1 text-sm">Horário</h3>
             <p className="text-primary-foreground/70 text-sm">Seg a Sex<br />07:30 às 17:48</p>

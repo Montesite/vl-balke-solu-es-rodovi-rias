@@ -1,4 +1,5 @@
 import { Eye, Target, Heart } from "lucide-react";
+import bgMission from "@/assets/bg-mission.jpg";
 
 const values = [
   "Qualidade e segurança",
@@ -11,20 +12,26 @@ const values = [
 
 const Mission = () => {
   return (
-    <section id="missao" className="py-20 lg:py-28 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="missao" className="relative py-20 lg:py-28 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img src={bgMission} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+        <div className="absolute inset-0 bg-steel-dark/88" />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
         <div className="text-center mb-16">
           <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
             Nossos princípios
           </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mt-2">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mt-2">
             Missão, visão e valores
           </h2>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           {/* Missão */}
-          <div className="p-8 bg-card rounded-2xl shadow-md border border-border">
+          <div className="p-8 bg-card/90 backdrop-blur-sm rounded-2xl shadow-md border border-border/50">
             <div className="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center mb-5">
               <Target className="w-7 h-7 text-accent-foreground" />
             </div>
@@ -35,7 +42,7 @@ const Mission = () => {
           </div>
 
           {/* Visão */}
-          <div className="p-8 bg-card rounded-2xl shadow-md border border-border">
+          <div className="p-8 bg-card/90 backdrop-blur-sm rounded-2xl shadow-md border border-border/50">
             <div className="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center mb-5">
               <Eye className="w-7 h-7 text-accent-foreground" />
             </div>
@@ -47,7 +54,7 @@ const Mission = () => {
         </div>
 
         {/* Valores */}
-        <div className="p-8 bg-primary rounded-2xl shadow-lg">
+        <div className="p-8 bg-primary/90 backdrop-blur-sm rounded-2xl shadow-lg">
           <div className="flex items-center gap-4 mb-6">
             <div className="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center">
               <Heart className="w-7 h-7 text-accent-foreground" />

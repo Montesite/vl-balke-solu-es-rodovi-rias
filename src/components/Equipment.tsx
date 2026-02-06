@@ -1,6 +1,7 @@
 import cacambaBasculante from "@/assets/cacamba-basculante.jpg";
 import cacambaSemiReboque from "@/assets/cacamba-semi-reboque.jpg";
 import pranchaCarregaTudo from "@/assets/prancha-carrega-tudo.jpg";
+import bgEquipment from "@/assets/bg-equipment.jpg";
 
 const equipment = [
   {
@@ -25,8 +26,14 @@ const equipment = [
 
 const Equipment = () => {
   return (
-    <section id="equipamentos" className="py-20 lg:py-28 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="equipamentos" className="relative py-20 lg:py-28 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img src={bgEquipment} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+        <div className="absolute inset-0 bg-background/90" />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
         <div className="text-center mb-16">
           <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
             Equipamentos

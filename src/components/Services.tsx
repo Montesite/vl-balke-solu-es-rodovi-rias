@@ -1,6 +1,7 @@
 import serviceWelding from "@/assets/service-welding.jpg";
 import serviceMaintenance from "@/assets/service-maintenance.jpg";
 import serviceRecovery from "@/assets/service-recovery.jpg";
+import bgServices from "@/assets/bg-services.jpg";
 
 const services = [
   {
@@ -25,16 +26,22 @@ const services = [
 
 const Services = () => {
   return (
-    <section id="servicos" className="py-20 lg:py-28 bg-secondary">
-      <div className="container mx-auto px-4">
+    <section id="servicos" className="relative py-20 lg:py-28 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img src={bgServices} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+        <div className="absolute inset-0 bg-steel-dark/85" />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
         <div className="text-center mb-16">
           <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
             O que fazemos
           </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mt-2">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mt-2">
             Nossos serviços
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+          <p className="text-primary-foreground/70 mt-4 max-w-2xl mx-auto">
             Soluções completas em manutenção e revisão de implementos rodoviários, com foco em qualidade, segurança e durabilidade.
           </p>
         </div>
