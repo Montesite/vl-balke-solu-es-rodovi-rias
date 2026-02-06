@@ -1,5 +1,6 @@
 import { Award, Shield, Users } from "lucide-react";
 import aboutTeam from "@/assets/about-team.jpg";
+import bgAbout from "@/assets/bg-about.jpg";
 
 const stats = [
   { icon: Shield, label: "Segurança garantida", desc: "Normas técnicas rigorosas" },
@@ -9,8 +10,14 @@ const stats = [
 
 const About = () => {
   return (
-    <section id="sobre" className="py-20 lg:py-28 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="sobre" className="relative py-20 lg:py-28 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img src={bgAbout} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+        <div className="absolute inset-0 bg-background/92" />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Image */}
           <div className="relative">
@@ -43,7 +50,7 @@ const About = () => {
               {stats.map(({ icon: Icon, label, desc }) => (
                 <div
                   key={label}
-                  className="p-4 bg-secondary rounded-xl text-center"
+                  className="p-4 bg-secondary/80 backdrop-blur-sm rounded-xl text-center"
                 >
                   <Icon className="w-8 h-8 text-accent mx-auto mb-2" />
                   <p className="font-heading font-semibold text-sm text-foreground">{label}</p>

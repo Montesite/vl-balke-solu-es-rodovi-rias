@@ -1,4 +1,5 @@
 import { Truck, Factory, Wheat, Package } from "lucide-react";
+import bgMarket from "@/assets/bg-market.jpg";
 
 const segments = [
   { icon: Truck, label: "Transportadoras e frotistas" },
@@ -9,8 +10,14 @@ const segments = [
 
 const Market = () => {
   return (
-    <section className="py-20 lg:py-28 bg-secondary">
-      <div className="container mx-auto px-4">
+    <section className="relative py-20 lg:py-28 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img src={bgMarket} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+        <div className="absolute inset-0 bg-background/88" />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
         <div className="text-center mb-16">
           <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
             Atuação
@@ -27,7 +34,7 @@ const Market = () => {
           {segments.map(({ icon: Icon, label }) => (
             <div
               key={label}
-              className="flex flex-col items-center p-8 bg-card rounded-2xl shadow-md hover:shadow-lg transition-shadow text-center"
+              className="flex flex-col items-center p-8 bg-card/90 backdrop-blur-sm rounded-2xl shadow-md hover:shadow-lg transition-shadow text-center"
             >
               <div className="w-16 h-16 gradient-gold rounded-2xl flex items-center justify-center mb-5">
                 <Icon className="w-8 h-8 text-accent-foreground" />
