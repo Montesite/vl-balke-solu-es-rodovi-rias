@@ -1,6 +1,5 @@
 import { Eye, Target, Heart } from "lucide-react";
 import bgMission from "@/assets/bg-mission.jpg";
-import { useParallax } from "@/hooks/use-parallax";
 
 const values = [
   "Qualidade e segurança",
@@ -12,18 +11,9 @@ const values = [
 ];
 
 const Mission = () => {
-  const { ref, offset } = useParallax(0.3);
-
   return (
-    <section id="missao" ref={ref} className="relative py-20 lg:py-28 overflow-hidden">
-      <div className="absolute inset-0">
-        <img
-          src={bgMission}
-          alt=""
-          className="w-full h-[120%] object-cover will-change-transform"
-          style={{ transform: `translateY(${offset}px)` }}
-          aria-hidden="true"
-        />
+    <section id="missao" className="relative py-20 lg:py-28">
+      <div className="absolute inset-0 bg-cover bg-center bg-fixed" style={{ backgroundImage: `url(${bgMission})` }}>
         <div className="absolute inset-0 bg-steel-dark/88" />
       </div>
 

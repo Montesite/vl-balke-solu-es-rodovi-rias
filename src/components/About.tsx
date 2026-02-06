@@ -1,7 +1,7 @@
 import { Award, Shield, Users } from "lucide-react";
 import aboutTeam from "@/assets/about-team.jpg";
 import bgAbout from "@/assets/bg-about.jpg";
-import { useParallax } from "@/hooks/use-parallax";
+
 const stats = [{
   icon: Shield,
   label: "Segurança garantida",
@@ -15,16 +15,10 @@ const stats = [{
   label: "Equipe qualificada",
   desc: "Profissionais experientes"
 }];
+
 const About = () => {
-  const {
-    ref,
-    offset
-  } = useParallax(0.3);
-  return <section id="sobre" ref={ref} className="relative py-20 lg:py-28 overflow-hidden">
-      <div className="absolute inset-0">
-        <img src={bgAbout} alt="" className="w-full h-[120%] object-cover will-change-transform" style={{
-        transform: `translateY(${offset}px)`
-      }} aria-hidden="true" />
+  return <section id="sobre" className="relative py-20 lg:py-28">
+      <div className="absolute inset-0 bg-cover bg-center bg-fixed" style={{ backgroundImage: `url(${bgAbout})` }}>
         <div className="absolute inset-0 bg-background/92" />
       </div>
 

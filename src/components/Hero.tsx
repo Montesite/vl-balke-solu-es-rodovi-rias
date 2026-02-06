@@ -1,24 +1,17 @@
 import heroBg from "@/assets/hero-bg.jpg";
 import logo from "@/assets/logo-vl-balke.png";
-import { useParallax } from "@/hooks/use-parallax";
 
 const Hero = () => {
-  const { ref, offset } = useParallax(0.4);
-
   return (
     <section
       id="inicio"
-      ref={ref}
-      className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center pt-20"
     >
-      {/* Background with parallax */}
-      <div className="absolute inset-0">
-        <img
-          src={heroBg}
-          alt="Oficina industrial de implementos rodoviários"
-          className="w-full h-[120%] object-cover will-change-transform"
-          style={{ transform: `translateY(${offset}px)` }}
-        />
+      {/* Background with fixed parallax */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${heroBg})` }}
+      >
         <div className="absolute inset-0 bg-gradient-to-r from-steel-dark/90 via-steel-dark/70 to-steel-dark/50" />
       </div>
 
