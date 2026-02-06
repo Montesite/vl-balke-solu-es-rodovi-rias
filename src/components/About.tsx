@@ -1,6 +1,7 @@
 import { Award, Shield, Users } from "lucide-react";
 import aboutTeam from "@/assets/about-team.jpg";
 import bgAbout from "@/assets/bg-about.jpg";
+import { useParallax } from "@/hooks/use-parallax";
 
 const stats = [
   { icon: Shield, label: "Segurança garantida", desc: "Normas técnicas rigorosas" },
@@ -9,17 +10,23 @@ const stats = [
 ];
 
 const About = () => {
+  const { ref, offset } = useParallax(0.3);
+
   return (
-    <section id="sobre" className="relative py-20 lg:py-28 overflow-hidden">
-      {/* Background */}
+    <section id="sobre" ref={ref} className="relative py-20 lg:py-28 overflow-hidden">
       <div className="absolute inset-0">
-        <img src={bgAbout} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+        <img
+          src={bgAbout}
+          alt=""
+          className="w-full h-[120%] object-cover will-change-transform"
+          style={{ transform: `translateY(${offset}px)` }}
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 bg-background/92" />
       </div>
 
       <div className="relative z-10 container mx-auto px-4">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Image */}
           <div className="relative">
             <div className="rounded-2xl overflow-hidden shadow-2xl">
               <img
@@ -31,7 +38,6 @@ const About = () => {
             <div className="absolute -bottom-4 -right-4 w-32 h-32 gradient-gold rounded-2xl opacity-20 -z-10" />
           </div>
 
-          {/* Text */}
           <div>
             <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
               Sobre nós
