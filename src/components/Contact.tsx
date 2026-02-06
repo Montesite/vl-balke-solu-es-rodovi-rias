@@ -1,12 +1,20 @@
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import bgContact from "@/assets/bg-contact.jpg";
+import { useParallax } from "@/hooks/use-parallax";
 
 const Contact = () => {
+  const { ref, offset } = useParallax(0.3);
+
   return (
-    <section id="contato" className="relative py-20 lg:py-28 overflow-hidden">
-      {/* Background */}
+    <section id="contato" ref={ref} className="relative py-20 lg:py-28 overflow-hidden">
       <div className="absolute inset-0">
-        <img src={bgContact} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+        <img
+          src={bgContact}
+          alt=""
+          className="w-full h-[120%] object-cover will-change-transform"
+          style={{ transform: `translateY(${offset}px)` }}
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 bg-steel-dark/90" />
       </div>
 

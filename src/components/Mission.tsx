@@ -1,5 +1,6 @@
 import { Eye, Target, Heart } from "lucide-react";
 import bgMission from "@/assets/bg-mission.jpg";
+import { useParallax } from "@/hooks/use-parallax";
 
 const values = [
   "Qualidade e segurança",
@@ -11,11 +12,18 @@ const values = [
 ];
 
 const Mission = () => {
+  const { ref, offset } = useParallax(0.3);
+
   return (
-    <section id="missao" className="relative py-20 lg:py-28 overflow-hidden">
-      {/* Background */}
+    <section id="missao" ref={ref} className="relative py-20 lg:py-28 overflow-hidden">
       <div className="absolute inset-0">
-        <img src={bgMission} alt="" className="w-full h-full object-cover" aria-hidden="true" />
+        <img
+          src={bgMission}
+          alt=""
+          className="w-full h-[120%] object-cover will-change-transform"
+          style={{ transform: `translateY(${offset}px)` }}
+          aria-hidden="true"
+        />
         <div className="absolute inset-0 bg-steel-dark/88" />
       </div>
 
@@ -30,7 +38,6 @@ const Mission = () => {
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">
-          {/* Missão */}
           <div className="p-8 bg-card/90 backdrop-blur-sm rounded-2xl shadow-md border border-border/50">
             <div className="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center mb-5">
               <Target className="w-7 h-7 text-accent-foreground" />
@@ -41,7 +48,6 @@ const Mission = () => {
             </p>
           </div>
 
-          {/* Visão */}
           <div className="p-8 bg-card/90 backdrop-blur-sm rounded-2xl shadow-md border border-border/50">
             <div className="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center mb-5">
               <Eye className="w-7 h-7 text-accent-foreground" />
@@ -53,7 +59,6 @@ const Mission = () => {
           </div>
         </div>
 
-        {/* Valores */}
         <div className="p-8 bg-primary/90 backdrop-blur-sm rounded-2xl shadow-lg">
           <div className="flex items-center gap-4 mb-6">
             <div className="w-14 h-14 gradient-gold rounded-xl flex items-center justify-center">
