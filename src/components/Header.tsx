@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo-vl-balke.png";
+import whatsappIcon from "@/assets/whatsapp-icon.png";
 
 const navItems = [
   { label: "Início", href: "#inicio" },
@@ -80,8 +81,9 @@ const Header = () => {
             href="https://wa.me/5564999758324"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-3 px-5 py-2.5 gradient-gold text-accent-foreground font-semibold text-sm rounded-md hover:opacity-90 transition-opacity"
+            className="ml-3 px-5 py-2.5 gradient-gold text-accent-foreground font-semibold text-sm rounded-md hover:opacity-90 transition-opacity inline-flex items-center gap-2"
           >
+            <img src={whatsappIcon} alt="" className="w-4 h-4" />
             Solicitar orçamento
           </a>
         </nav>
@@ -123,8 +125,9 @@ const Header = () => {
               href="https://wa.me/5564999758324"
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-center px-5 py-2.5 gradient-gold text-accent-foreground font-semibold text-sm rounded-md"
+              className="block text-center px-5 py-2.5 gradient-gold text-accent-foreground font-semibold text-sm rounded-md inline-flex items-center justify-center gap-2 w-full"
             >
+              <img src={whatsappIcon} alt="" className="w-4 h-4" />
               Solicitar orçamento
             </a>
           </div>

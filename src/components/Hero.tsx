@@ -1,5 +1,6 @@
 import heroBg from "@/assets/hero-bg.jpg";
 import logo from "@/assets/logo-vl-balke.png";
+import whatsappIcon from "@/assets/whatsapp-icon.png";
 
 const Hero = () => {
   return (
@@ -43,8 +44,9 @@ const Hero = () => {
             href="https://wa.me/5564999758324"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 sm:px-8 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg glow-pulse"
+            className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg glow-pulse"
           >
+            <img src={whatsappIcon} alt="" className="w-5 h-5 sm:w-6 sm:h-6" />
             Solicitar orçamento
           </a>
           <a
