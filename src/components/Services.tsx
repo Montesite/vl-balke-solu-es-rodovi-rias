@@ -2,6 +2,7 @@ import serviceWelding from "@/assets/service-welding.jpg";
 import serviceMaintenance from "@/assets/service-maintenance.jpg";
 import serviceRecovery from "@/assets/service-recovery.jpg";
 import bgServices from "@/assets/bg-services.jpg";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const services = [
   {
@@ -25,6 +26,9 @@ const services = [
 ];
 
 const Services = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollReveal(0.1);
+
   return (
     <section id="servicos" className="relative py-16 sm:py-20 lg:py-28">
       <div
@@ -35,7 +39,7 @@ const Services = () => {
       </div>
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10 sm:mb-16">
+        <div ref={headerRef} className={`text-center mb-10 sm:mb-16 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
             O que fazemos
           </span>
@@ -47,17 +51,17 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div ref={cardsRef} className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 stagger-children ${cardsVisible ? "visible" : ""}`}>
           {services.map((service) => (
             <div
               key={service.title}
-              className="bg-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group"
+              className="bg-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 group"
             >
               <div className="h-48 sm:h-52 md:h-56 overflow-hidden">
                 <img
                   src={service.image}
                   alt={service.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
               </div>
               <div className="p-5 sm:p-6">

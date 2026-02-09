@@ -2,6 +2,7 @@ import cacambaBasculante from "@/assets/cacamba-basculante.jpg";
 import cacambaSemiReboque from "@/assets/cacamba-semi-reboque.jpg";
 import pranchaCarregaTudo from "@/assets/prancha-carrega-tudo.jpg";
 import bgEquipment from "@/assets/bg-equipment.jpg";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const equipment = [
   {
@@ -25,6 +26,10 @@ const equipment = [
 ];
 
 const Equipment = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollReveal(0.1);
+  const { ref: ctaRef, isVisible: ctaVisible } = useScrollReveal(0.2);
+
   return (
     <section id="equipamentos" className="relative py-16 sm:py-20 lg:py-28">
       <div
@@ -35,7 +40,7 @@ const Equipment = () => {
       </div>
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10 sm:mb-16">
+        <div ref={headerRef} className={`text-center mb-10 sm:mb-16 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
             Equipamentos
           </span>
@@ -47,17 +52,17 @@ const Equipment = () => {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div ref={cardsRef} className={`grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 stagger-children ${cardsVisible ? "visible" : ""}`}>
           {equipment.map((item) => (
             <div
               key={item.title}
-              className="bg-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group"
+              className="bg-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 group"
             >
               <div className="h-48 sm:h-56 md:h-64 overflow-hidden">
                 <img
                   src={item.image}
                   alt={item.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
               </div>
               <div className="p-5 sm:p-6">
@@ -73,7 +78,7 @@ const Equipment = () => {
         </div>
 
         {/* CTA Vitrine */}
-        <div className="mt-10 sm:mt-16 text-center">
+        <div ref={ctaRef} className={`mt-10 sm:mt-16 text-center reveal-scale ${ctaVisible ? "visible" : ""}`}>
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 sm:p-8 md:p-12 border border-accent/20 max-w-3xl mx-auto">
             <h3 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-foreground mb-3 sm:mb-4">
               🔎 Quer ver mais produtos?
@@ -83,7 +88,7 @@ const Equipment = () => {
             </p>
             <a
               href="/vitrine"
-              className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg"
+              className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg glow-pulse"
             >
               🛒 Acessar Vitrine Completa
             </a>
