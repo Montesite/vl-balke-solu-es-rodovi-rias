@@ -1,5 +1,6 @@
 import { Eye, Target, Heart } from "lucide-react";
 import bgMission from "@/assets/bg-mission.jpg";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const values = [
   "Qualidade e segurança",
@@ -11,6 +12,10 @@ const values = [
 ];
 
 const Mission = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollReveal(0.1);
+  const { ref: valuesRef, isVisible: valuesVisible } = useScrollReveal(0.1);
+
   return (
     <section id="missao" className="relative py-16 sm:py-20 lg:py-28">
       <div
@@ -21,7 +26,7 @@ const Mission = () => {
       </div>
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10 sm:mb-16">
+        <div ref={headerRef} className={`text-center mb-10 sm:mb-16 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
             Nossos princípios
           </span>
@@ -30,8 +35,8 @@ const Mission = () => {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-12">
-          <div className="p-6 sm:p-8 bg-card/90 backdrop-blur-sm rounded-2xl shadow-md border border-border/50">
+        <div ref={cardsRef} className={`grid md:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-12 stagger-children ${cardsVisible ? "visible" : ""}`}>
+          <div className="p-6 sm:p-8 bg-card/90 backdrop-blur-sm rounded-2xl shadow-md border border-border/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
             <div className="w-12 h-12 sm:w-14 sm:h-14 gradient-gold rounded-xl flex items-center justify-center mb-4 sm:mb-5">
               <Target className="w-6 h-6 sm:w-7 sm:h-7 text-accent-foreground" />
             </div>
@@ -41,7 +46,7 @@ const Mission = () => {
             </p>
           </div>
 
-          <div className="p-6 sm:p-8 bg-card/90 backdrop-blur-sm rounded-2xl shadow-md border border-border/50">
+          <div className="p-6 sm:p-8 bg-card/90 backdrop-blur-sm rounded-2xl shadow-md border border-border/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
             <div className="w-12 h-12 sm:w-14 sm:h-14 gradient-gold rounded-xl flex items-center justify-center mb-4 sm:mb-5">
               <Eye className="w-6 h-6 sm:w-7 sm:h-7 text-accent-foreground" />
             </div>
@@ -52,7 +57,7 @@ const Mission = () => {
           </div>
         </div>
 
-        <div className="p-6 sm:p-8 bg-primary/90 backdrop-blur-sm rounded-2xl shadow-lg">
+        <div ref={valuesRef} className={`p-6 sm:p-8 bg-primary/90 backdrop-blur-sm rounded-2xl shadow-lg reveal-scale ${valuesVisible ? "visible" : ""}`}>
           <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
             <div className="w-12 h-12 sm:w-14 sm:h-14 gradient-gold rounded-xl flex items-center justify-center flex-shrink-0">
               <Heart className="w-6 h-6 sm:w-7 sm:h-7 text-accent-foreground" />
@@ -63,7 +68,7 @@ const Mission = () => {
             {values.map((value) => (
               <div
                 key={value}
-                className="flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 bg-primary-foreground/10 rounded-lg"
+                className="flex items-center gap-3 px-3 sm:px-4 py-2.5 sm:py-3 bg-primary-foreground/10 rounded-lg hover:bg-primary-foreground/20 transition-colors duration-300"
               >
                 <div className="w-2 h-2 rounded-full gradient-gold flex-shrink-0" />
                 <span className="text-primary-foreground text-xs sm:text-sm font-medium">{value}</span>

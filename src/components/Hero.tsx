@@ -43,7 +43,7 @@ const Hero = () => {
             href="https://wa.me/5564999758324"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 sm:px-8 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg"
+            className="px-6 sm:px-8 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg glow-pulse"
           >
             Solicitar orçamento
           </a>

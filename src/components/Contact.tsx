@@ -1,7 +1,12 @@
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import bgContact from "@/assets/bg-contact.jpg";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const Contact = () => {
+  const { ref: headerRef, isVisible: headerVisible } = useScrollReveal();
+  const { ref: cardsRef, isVisible: cardsVisible } = useScrollReveal(0.1);
+  const { ref: ctaRef, isVisible: ctaVisible } = useScrollReveal(0.2);
+
   return (
     <section id="contato" className="relative py-16 sm:py-20 lg:py-28">
       <div
@@ -12,7 +17,7 @@ const Contact = () => {
       </div>
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6">
-        <div className="text-center mb-10 sm:mb-16">
+        <div ref={headerRef} className={`text-center mb-10 sm:mb-16 reveal ${headerVisible ? "visible" : ""}`}>
           <span className="text-gold-light font-heading font-semibold text-sm tracking-widest uppercase">
             Fale conosco
           </span>
@@ -24,8 +29,8 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12">
-          <div className="text-center p-4 sm:p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10">
+        <div ref={cardsRef} className={`grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-8 sm:mb-12 stagger-children ${cardsVisible ? "visible" : ""}`}>
+          <div className="text-center p-4 sm:p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10 hover:bg-primary-foreground/10 hover:-translate-y-1 transition-all duration-300">
             <Phone className="w-6 h-6 sm:w-8 sm:h-8 text-accent mx-auto mb-2 sm:mb-3" />
             <h3 className="text-primary-foreground font-heading font-semibold mb-1 text-xs sm:text-sm">Telefone</h3>
             <a
@@ -35,7 +40,7 @@ const Contact = () => {
               (64) 99975-8324
             </a>
           </div>
-          <div className="text-center p-4 sm:p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10">
+          <div className="text-center p-4 sm:p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10 hover:bg-primary-foreground/10 hover:-translate-y-1 transition-all duration-300">
             <Mail className="w-6 h-6 sm:w-8 sm:h-8 text-accent mx-auto mb-2 sm:mb-3" />
             <h3 className="text-primary-foreground font-heading font-semibold mb-1 text-xs sm:text-sm">E-mail</h3>
             <a
@@ -45,7 +50,7 @@ const Contact = () => {
               valdir.lima@vlbalke.com.br
             </a>
           </div>
-          <div className="text-center p-4 sm:p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10">
+          <div className="text-center p-4 sm:p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10 hover:bg-primary-foreground/10 hover:-translate-y-1 transition-all duration-300">
             <MapPin className="w-6 h-6 sm:w-8 sm:h-8 text-accent mx-auto mb-2 sm:mb-3" />
             <h3 className="text-primary-foreground font-heading font-semibold mb-1 text-xs sm:text-sm">Endereço</h3>
             <p className="text-primary-foreground/70 text-xs sm:text-sm">
@@ -54,7 +59,7 @@ const Contact = () => {
               Setor Industrial II
             </p>
           </div>
-          <div className="text-center p-4 sm:p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10">
+          <div className="text-center p-4 sm:p-6 bg-primary-foreground/5 backdrop-blur-sm rounded-xl border border-primary-foreground/10 hover:bg-primary-foreground/10 hover:-translate-y-1 transition-all duration-300">
             <Clock className="w-6 h-6 sm:w-8 sm:h-8 text-accent mx-auto mb-2 sm:mb-3" />
             <h3 className="text-primary-foreground font-heading font-semibold mb-1 text-xs sm:text-sm">Horário</h3>
             <p className="text-primary-foreground/70 text-xs sm:text-sm">
@@ -65,12 +70,12 @@ const Contact = () => {
           </div>
         </div>
 
-        <div className="text-center">
+        <div ref={ctaRef} className={`text-center reveal-scale ${ctaVisible ? "visible" : ""}`}>
           <a
             href="https://wa.me/5564999758324"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 sm:gap-3 px-8 sm:px-10 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg"
+            className="inline-flex items-center gap-2 sm:gap-3 px-8 sm:px-10 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg glow-pulse"
           >
             Falar pelo WhatsApp
           </a>
