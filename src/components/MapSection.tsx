@@ -57,7 +57,7 @@ const MapSection = () => {
           {/* Map */}
           <div className="rounded-2xl overflow-hidden shadow-lg h-80 lg:h-auto min-h-[320px]">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3741.1!2d-49.37!3d-18.18!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDEwJzQ4LjAiUyA0OcKwMjInMTIuMCJX!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1500!2d-50.879583!3d-17.798722!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDQ3JzU1LjQiUyA1MMKwNTInNDYuNSJX!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
               width="100%"
               height="100%"
               style={{ border: 0, minHeight: 320 }}
