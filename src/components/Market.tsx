@@ -29,7 +29,7 @@ const Market = () => {
           <h2 className="text-3xl md:text-4xl font-heading font-bold mt-2 text-slate-950">
             Mercado de atuação
           </h2>
-          <p className="mt-4 max-w-2xl mx-auto text-sidebar-accent">
+          <p className="mt-4 max-w-2xl mx-auto text-slate-950">
             Atendemos empresas e profissionais que dependem de implementos rodoviários seguros e eficientes para o transporte de cargas.
           </p>
         </div>
