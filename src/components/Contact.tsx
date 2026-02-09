@@ -1,5 +1,6 @@
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import bgContact from "@/assets/bg-contact.jpg";
+import whatsappIcon from "@/assets/whatsapp-icon.png";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const Contact = () => {
@@ -77,6 +78,7 @@ const Contact = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 sm:gap-3 px-8 sm:px-10 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg glow-pulse"
           >
+            <img src={whatsappIcon} alt="" className="w-5 h-5 sm:w-6 sm:h-6" />
             Falar pelo WhatsApp
           </a>
         </div>
