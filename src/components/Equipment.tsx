@@ -68,6 +68,24 @@ const Equipment = () => {
             </div>
           ))}
         </div>
+
+        {/* CTA Vitrine */}
+        <div className="mt-16 text-center">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-accent/20 max-w-3xl mx-auto">
+            <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">
+              🔎 Quer ver mais produtos?
+            </h3>
+            <p className="text-muted-foreground mb-6 max-w-xl mx-auto leading-relaxed">
+              Acesse nossa vitrine completa e descubra todos os equipamentos e peças disponíveis. Encontre exatamente o que você precisa para sua operação!
+            </p>
+            <a
+              href="/vitrine"
+              className="inline-flex items-center gap-2 px-8 py-4 gradient-gold text-accent-foreground font-heading font-bold text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg"
+            >
+              🛒 Acessar Vitrine Completa
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

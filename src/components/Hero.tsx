@@ -56,6 +56,12 @@ const Hero = () => {
           >
             Nossos serviços
           </a>
+          <a
+            href="/vitrine"
+            className="px-8 py-4 border-2 border-accent/60 text-primary-foreground font-heading font-semibold text-lg rounded-lg hover:bg-accent/10 transition-colors flex items-center justify-center gap-2"
+          >
+            🛒 Ver Vitrine de Produtos
+          </a>
         </div>
       </div>
     </section>
