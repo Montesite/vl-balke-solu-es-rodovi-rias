@@ -81,4 +81,17 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  /* iOS doesn't support bg-fixed — disable on touch devices */
+  @supports (-webkit-touch-callout: none) {
+    .bg-fixed {
+      background-attachment: scroll !important;
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .bg-fixed {
+      background-attachment: scroll !important;
+    }
+  }
 }

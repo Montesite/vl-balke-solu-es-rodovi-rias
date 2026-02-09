@@ -26,39 +26,42 @@ const equipment = [
 
 const Equipment = () => {
   return (
-    <section id="equipamentos" className="relative py-20 lg:py-28">
-      <div className="absolute inset-0 bg-cover bg-center bg-fixed" style={{ backgroundImage: `url(${bgEquipment})` }}>
+    <section id="equipamentos" className="relative py-16 sm:py-20 lg:py-28">
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-fixed"
+        style={{ backgroundImage: `url(${bgEquipment})` }}
+      >
         <div className="absolute inset-0 bg-background/90" />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4">
-        <div className="text-center mb-16">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10 sm:mb-16">
           <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
             Equipamentos
           </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mt-2">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground mt-2">
             Implementos rodoviários
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+          <p className="text-muted-foreground mt-3 sm:mt-4 max-w-2xl mx-auto text-sm sm:text-base px-2">
             Conheça alguns dos equipamentos que trabalhamos em manutenção, revisão e recuperação estrutural.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {equipment.map((item) => (
             <div
               key={item.title}
               className="bg-card rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow group"
             >
-              <div className="h-64 overflow-hidden">
+              <div className="h-48 sm:h-56 md:h-64 overflow-hidden">
                 <img
                   src={item.image}
                   alt={item.alt}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-heading font-bold text-foreground mb-3">
+              <div className="p-5 sm:p-6">
+                <h3 className="text-lg sm:text-xl font-heading font-bold text-foreground mb-2 sm:mb-3">
                   {item.title}
                 </h3>
                 <p className="text-muted-foreground text-sm leading-relaxed">
@@ -70,17 +73,17 @@ const Equipment = () => {
         </div>
 
         {/* CTA Vitrine */}
-        <div className="mt-16 text-center">
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 md:p-12 border border-accent/20 max-w-3xl mx-auto">
-            <h3 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">
+        <div className="mt-10 sm:mt-16 text-center">
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 sm:p-8 md:p-12 border border-accent/20 max-w-3xl mx-auto">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-foreground mb-3 sm:mb-4">
               🔎 Quer ver mais produtos?
             </h3>
-            <p className="text-muted-foreground mb-6 max-w-xl mx-auto leading-relaxed">
+            <p className="text-muted-foreground mb-4 sm:mb-6 max-w-xl mx-auto leading-relaxed text-sm sm:text-base">
               Acesse nossa vitrine completa e descubra todos os equipamentos e peças disponíveis. Encontre exatamente o que você precisa para sua operação!
             </p>
             <a
               href="/vitrine"
-              className="inline-flex items-center gap-2 px-8 py-4 gradient-gold text-accent-foreground font-heading font-bold text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg"
+              className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 gradient-gold text-accent-foreground font-heading font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-opacity shadow-lg"
             >
               🛒 Acessar Vitrine Completa
             </a>
@@ -92,4 +95,3 @@ const Equipment = () => {
 };
 
 export default Equipment;
-
