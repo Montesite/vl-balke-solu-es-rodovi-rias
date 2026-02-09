@@ -22,7 +22,7 @@ const Market = () => {
       </div>
 
       <div className="relative z-10 container mx-auto px-4">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 bg-white/70 backdrop-blur-sm rounded-2xl py-8 px-6 max-w-3xl mx-auto">
           <span className="text-accent font-heading font-semibold text-sm tracking-widest uppercase">
             Atuação
           </span>
