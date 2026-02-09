@@ -9,6 +9,7 @@ const navItems = [
   { label: "Missão", href: "#missao" },
   { label: "Localização", href: "#localizacao" },
   { label: "Contato", href: "#contato" },
+  { label: "🛒 Vitrine", href: "/vitrine", isExternal: true },
 ];
 
 const Header = () => {
@@ -49,15 +50,25 @@ const Header = () => {
 
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-1" aria-label="Menu principal">
-          {navItems.map((item) => (
-            <button
-              key={item.href}
-              onClick={() => handleClick(item.href)}
-              className="px-4 py-2 text-sm font-medium text-primary-foreground/80 hover:text-accent transition-colors rounded-md"
-            >
-              {item.label}
-            </button>
-          ))}
+          {navItems.map((item) =>
+            item.isExternal ? (
+              <a
+                key={item.href}
+                href={item.href}
+                className="px-4 py-2 text-sm font-medium text-accent hover:text-accent/80 transition-colors rounded-md"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <button
+                key={item.href}
+                onClick={() => handleClick(item.href)}
+                className="px-4 py-2 text-sm font-medium text-primary-foreground/80 hover:text-accent transition-colors rounded-md"
+              >
+                {item.label}
+              </button>
+            )
+          )}
           <a
             href="https://wa.me/5564999758324"
             target="_blank"
@@ -81,15 +92,25 @@ const Header = () => {
       {/* Mobile menu */}
       {isOpen && (
         <nav className="lg:hidden bg-primary/95 backdrop-blur-md border-t border-primary-foreground/10 pb-4" aria-label="Menu mobile">
-          {navItems.map((item) => (
-            <button
-              key={item.href}
-              onClick={() => handleClick(item.href)}
-              className="block w-full text-left px-6 py-3 text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5 transition-colors text-sm font-medium"
-            >
-              {item.label}
-            </button>
-          ))}
+          {navItems.map((item) =>
+            item.isExternal ? (
+              <a
+                key={item.href}
+                href={item.href}
+                className="block w-full text-left px-6 py-3 text-accent hover:bg-primary-foreground/5 transition-colors text-sm font-medium"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <button
+                key={item.href}
+                onClick={() => handleClick(item.href)}
+                className="block w-full text-left px-6 py-3 text-primary-foreground/80 hover:text-accent hover:bg-primary-foreground/5 transition-colors text-sm font-medium"
+              >
+                {item.label}
+              </button>
+            )
+          )}
           <div className="px-6 pt-2">
             <a
               href="https://wa.me/5564999758324"
